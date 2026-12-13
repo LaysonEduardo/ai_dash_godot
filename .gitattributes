@@ -1,0 +1,15 @@
+# Normalize line endings in the repository.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+
+# Keep the downloaded zip (Godot Asset Library) to the plugin only.
+/.gitattributes  export-ignore
+/.gitignore      export-ignore
+/README.md       export-ignore
+/LICENSE         export-ignore
+/project.godot   export-ignore
+/demo            export-ignore
+/docs            export-ignore
+/screenshots     export-ignore
+/dist            export-ignore

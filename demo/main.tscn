@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c4tv13vgpt3p8"]
+
+[ext_resource type="Script" uid="uid://ccevxi27c4kvr" path="res://demo/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://bn2o27l0br0jq" path="res://demo/main.gd" id="2_main"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 40)
+
+[node name="Main" type="Node2D" unique_id=728912971]
+script = ExtResource("2_main")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=178740617]
+position = Vector2(200, 300)
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=48151232]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=282853656]
+
+[node name="Coin" type="Area2D" parent="." unique_id=258608194]
+position = Vector2(400, 300)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=303770582]
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1164180170]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 216.0
+offset_bottom = 43.0
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[connection signal="body_entered" from="Coin" to="." method="_on_coin_body_entered"]

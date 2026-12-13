@@ -1,0 +1,5 @@
+.godot/
+dist/
+
+# Local dev captures (old name, show the desktop)
+screenshots/
