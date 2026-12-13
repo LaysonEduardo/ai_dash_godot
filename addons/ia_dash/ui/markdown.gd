@@ -12,7 +12,7 @@ static func split_blocks(md: String) -> Array[Dictionary]:
 	var in_code := false
 	var lang := ""
 	var fence := ""
-	var img_re := RegEx.create_from_string("^!\\[([^\\]]*)\\]\\((res://[^)\\s]+)\\)$")
+	var img_re := RegEx.create_from_string("^!\\[([^\\]]*)\\]\\(<?((?:res://|user://|file://|[A-Za-z]:[\\\\/]|/|~)[^)<>]+?\\.(?i:png|jpe?g|webp|svg|bmp|tga))>?\\)$")
 	for line: String in lines:
 		var t := line.strip_edges()
 		# A line that is only ![alt](res://…) becomes an image block.
@@ -21,7 +21,7 @@ static func split_blocks(md: String) -> Array[Dictionary]:
 			if not buf.is_empty():
 				out.append({"type": "text", "content": "\n".join(buf)})
 				buf.clear()
-			out.append({"type": "image", "path": im.get_string(2), "content": im.get_string(1)})
+			out.append({"type": "image", "path": _image_path(im.get_string(2)), "content": im.get_string(1)})
 			continue
 		if not in_code and (t.begins_with("```") or t.begins_with("~~~")):
 			if not buf.is_empty():
@@ -130,3 +130,14 @@ static func _inline(text: String, colors: Dictionary) -> String:
 static func _linkify_paths(s: String, color: String) -> String:
 	var re := RegEx.create_from_string("(?<![=\\w/])(res://[\\w\\-./]+\\.[A-Za-z0-9]+(?::\\d+)?)")
 	return re.sub(s, "[url=$1][color=#%s]$1[/color][/url]" % color, true)
+
+
+## A Markdown image target as a path Image.load() accepts.
+static func _image_path(p: String) -> String:
+	if p.begins_with("file://"):
+		p = p.trim_prefix("file://")
+		if p.length() > 2 and p[0] == "/" and p[2] == ":":
+			p = p.substr(1)
+	if p.begins_with("~"):
+		p = (OS.get_environment("USERPROFILE") if OS.has_environment("USERPROFILE") else OS.get_environment("HOME")) + p.substr(1)
+	return p.replace("\\", "/")

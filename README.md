@@ -56,7 +56,7 @@ Most AI assistants see your game as a pile of text files. AI Dash runs **inside 
   <tr>
     <td valign="top">
       <h3>🖼️ Shows, not just tells</h3>
-      Ask to see a scene, a 3D model or a texture and the picture appears in the chat. The AI can look at it too, and check its own visual changes.
+      Ask to see a scene, a 3D model or a texture, or have the AI make an image, and the picture appears in the chat. The AI can look at it too, and check its own visual changes.
     </td>
     <td valign="top">
       <h3>⚡ Skills for common jobs</h3>
@@ -100,7 +100,7 @@ The AI reads files and scenes freely. To change anything, it uses editor-aware t
 | Set up controls | `add_input_action` (keyboard, gamepad, mouse) |
 | Test its own work | `run_game`, `get_game_output`, `stop_game`, `run_diagnostics` |
 | Look things up | `get_class_docs` (for *your* Godot version), `get_guide` |
-| Show you things | `capture_view` (editor view, scenes, models, textures) |
+| Show you things | `capture_view` (editor view, scenes, models, textures), `show_image` (any image file, like one it generated) |
 
 Long runs fold into a single **"Worked through N steps"** block, so the conversation stays readable.
 

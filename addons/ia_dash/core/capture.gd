@@ -55,6 +55,52 @@ static func capture(args: Dictionary) -> Dictionary:
 	}
 
 
+# --- Image files ----------------------------------------------------------------
+
+const IMAGE_EXT := ["png", "jpg", "jpeg", "webp", "svg", "bmp", "tga"]
+const SHOW_MAX := 1568
+
+
+## args: {path: res://, user:// or absolute path of an image file, caption?}
+## Copies the picture into CAPTURE_DIR (so the chat keeps it) and returns
+## {ok, content, image?} like capture().
+static func show_image(args: Dictionary) -> Dictionary:
+	var src := str(args.get("path", "")).strip_edges().trim_prefix("<").trim_suffix(">")
+	if src.begins_with("file://"):
+		src = src.trim_prefix("file://")
+		if src.length() > 2 and src[0] == "/" and src[2] == ":":
+			src = src.substr(1)  # file:///C:/x -> C:/x
+	if src.begins_with("~"):
+		var home := OS.get_environment("USERPROFILE") if OS.has_environment("USERPROFILE") else OS.get_environment("HOME")
+		src = home + src.substr(1)
+	if src.is_empty():
+		return {"ok": false, "content": "Give the path of an image file."}
+	var ext := src.get_extension().to_lower()
+	if not IMAGE_EXT.has(ext):
+		return {"ok": false, "content": "Not an image file (supported: %s)." % ", ".join(IMAGE_EXT)}
+	var abs := ProjectSettings.globalize_path(src) if src.begins_with("res://") or src.begins_with("user://") else src
+	if not FileAccess.file_exists(abs):
+		return {"ok": false, "content": "No image at %s." % src}
+	var img := Image.new()
+	var err := img.load_svg_from_string(FileAccess.get_file_as_string(abs)) if ext == "svg" else img.load(abs)
+	if err != OK or img.is_empty():
+		return {"ok": false, "content": "Could not read the image %s." % src}
+	_fit(img, SHOW_MAX, SHOW_MAX)
+	if img.detect_alpha() == Image.ALPHA_NONE:
+		img.convert(Image.FORMAT_RGB8)
+	else:
+		img.convert(Image.FORMAT_RGBA8)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CAPTURE_DIR))
+	var path := CAPTURE_DIR.path_join("img_%d_%d.png" % [Time.get_unix_time_from_system(), Time.get_ticks_msec() % 100000])
+	if img.save_png(path) != OK:
+		return {"ok": false, "content": "Could not copy the image into the chat."}
+	return {
+		"ok": true,
+		"content": "Showing %s (%d×%d) to the user in the chat." % [src.get_file(), img.get_width(), img.get_height()],
+		"image": path,
+	}
+
+
 # --- Editor viewport -----------------------------------------------------------
 
 static func _editor_view(view: String, w: int, h: int) -> Dictionary:

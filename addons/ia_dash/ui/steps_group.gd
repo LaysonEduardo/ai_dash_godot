@@ -29,6 +29,7 @@ const DOING := {
 	"Save scene": "Saving scene",
 	"Input action": "Adding input action",
 	"Capture": "Taking a picture",
+	"Show image": "Showing a picture",
 	"Run game": "Running the game",
 	"Stop game": "Stopping the game",
 	"Read game output": "Reading game output",

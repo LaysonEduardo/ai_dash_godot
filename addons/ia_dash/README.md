@@ -104,7 +104,9 @@ Ask to *see* something ("show me the main scene", "what does the player model lo
 - **A 3D model or mesh** (`.glb`, `.gltf`, `.fbx`, `.obj`, `.blend`, meshes): framed automatically, from a three-quarter, front, back, side or top angle, with default lights when the model has none.
 - **A texture**.
 
-The APIs that accept images (Claude, OpenAI, Gemini, OpenRouter) also send the picture back to the model, so it can comment on what it sees. Claude Code gets it through the editor MCP server. Answers can show project images too, with `![caption](res://path.png)` on a line of its own. Captures are kept in `res://.godot/ia_dash/captures/`.
+When the AI makes or finds an image file (a sprite sheet it generated, a screenshot, a reference picture anywhere on disk), it calls **show_image** to put it in the chat instead of only giving you a path. The picture is copied into the chat, so it stays in the history even if the original file is deleted.
+
+The APIs that accept images (Claude, OpenAI, Gemini, OpenRouter) also send the picture back to the model, so it can comment on what it sees. Claude Code gets it through the editor MCP server. Answers can also show an image with `![caption](path.png)` on a line of its own, using a `res://` or an absolute path; Codex and Gemini CLI, which have no editor tools, show pictures this way. Captures are kept in `res://.godot/ia_dash/captures/`.
 
 ## Skills
 
@@ -144,7 +146,7 @@ AI Dash runs a local [MCP](https://modelcontextprotocol.io) server so AI agents 
 - **Project:** `add_input_action` (Input Map)
 - **Game:** `run_game`, `stop_game`, `get_game_output` (reads prints and errors from the game's log)
 - **Knowledge:** `get_project_overview`, `run_diagnostics`, `get_class_docs`, `get_guide`
-- **Pictures:** `capture_view` (editor view, scenes, 3D models, textures; the image comes back to the agent)
+- **Pictures:** `capture_view` (editor view, scenes, 3D models, textures) and `show_image` (any image file); the image also comes back to the agent
 
 Claude Code inside the dock connects to it automatically. To use it from Claude Code in a terminal or another app, open Settings > **Editor MCP server** and press **Copy Claude Code command**, then run that command once.
 

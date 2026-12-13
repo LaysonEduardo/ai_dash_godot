@@ -56,7 +56,11 @@ func setup(p_path: String, caption: String = "") -> void:
 	var open := UI.flat_icon_button("ExternalLink", "Open full size")
 	open.pressed.connect(_open)
 	row.add_child(open)
-	if not path.begins_with("res://.godot/"):
+	if not path.begins_with("res://"):
+		var folder := UI.flat_icon_button("Folder", "Show in folder")
+		folder.pressed.connect(func() -> void: OS.shell_show_in_file_manager(path))
+		row.add_child(folder)
+	elif not path.begins_with("res://.godot/"):
 		var show := UI.flat_icon_button("Filesystem", "Show in FileSystem")
 		show.pressed.connect(func() -> void: EditorInterface.get_file_system_dock().navigate_to_path(path))
 		row.add_child(show)

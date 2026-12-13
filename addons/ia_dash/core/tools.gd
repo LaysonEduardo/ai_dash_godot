@@ -9,12 +9,13 @@ extends RefCounted
 const Scanner := preload("res://addons/ia_dash/core/project_scanner.gd")
 const Settings := preload("res://addons/ia_dash/core/settings.gd")
 const Knowledge := preload("res://addons/ia_dash/core/knowledge.gd")
+const Capture := preload("res://addons/ia_dash/core/capture.gd")
 
 const BACKUP_ROOT := "res://.godot/ia_dash/backups"
 const MAX_READ_LINES := 1500
 const MAX_RESULT_CHARS := 60000
 
-const READ_ONLY := ["get_project_overview", "list_files", "read_file", "search_files", "get_scene_tree", "get_editor_state", "run_diagnostics", "get_class_docs", "get_guide", "open_in_editor", "get_game_output", "stop_game", "capture_view"]
+const READ_ONLY := ["get_project_overview", "list_files", "read_file", "search_files", "get_scene_tree", "get_editor_state", "run_diagnostics", "get_class_docs", "get_guide", "open_in_editor", "get_game_output", "stop_game", "capture_view", "show_image"]
 
 ## Godot API calls that make a change risky enough to stop and ask in Auto mode.
 const RISKY_CODE := ["OS.execute", "OS.create_process", "OS.execute_with_pipe", "OS.shell_open", "OS.kill", "remove_absolute", "DirAccess.remove", ".remove(", "OS.move_to_trash", "HTTPRequest", "HTTPClient", "StreamPeerTCP", "FileAccess.open(\"user://", "ProjectSettings.save"]
@@ -127,6 +128,10 @@ func definitions() -> Array[Dictionary]:
 		"width": {"type": "integer", "description": "Max width in pixels (default 960)."},
 		"height": {"type": "integer", "description": "Max height in pixels (default 540)."},
 	}, []))
+	d.append(_def("show_image", "Show an image file to the user in the chat: one you generated or edited, a screenshot, a sprite sheet, any picture on disk. Use it whenever you made or found an image the user should see, instead of only giving its path.", {
+		"path": {"type": "string", "description": "The image file: res://, user:// or an absolute path (png, jpg, webp, svg, bmp, tga)."},
+		"caption": {"type": "string", "description": "Optional short caption shown under the picture."},
+	}, ["path"]))
 	d.append(_def("get_game_output", "Whether the game is running, plus the last lines it printed (prints, warnings, errors) from its log.", {
 		"lines": {"type": "integer", "description": "How many lines from the end (default 80)"},
 	}, []))
@@ -303,6 +308,8 @@ func execute(name: String, args: Dictionary) -> Dictionary:
 			return _add_input_action(args)
 		"capture_view":
 			return _err("capture_view runs asynchronously; call it through the session.")
+		"show_image":
+			return Capture.show_image(args)
 	return _err("Unknown tool '%s'." % name)
 
 

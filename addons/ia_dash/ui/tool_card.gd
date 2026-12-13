@@ -35,6 +35,7 @@ const TITLES := {
 	"get_game_output": ["Read game output", "Debug"],
 	"add_input_action": ["Input action", "InputEventKey"],
 	"capture_view": ["Capture", "Image"],
+	"show_image": ["Show image", "Image"],
 	"claude:Edit": ["Edit", "Edit"],
 	"claude:MultiEdit": ["Edit", "Edit"],
 	"claude:Write": ["Write", "Save"],

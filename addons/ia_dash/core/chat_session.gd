@@ -452,15 +452,17 @@ func build_system_prompt() -> String:
 - Scene edits through add_node / set_node_property apply to the open scene and need saving (Ctrl+S); say so.
 - When asked to find problems, use run_diagnostics and then read the relevant files to explain causes and fixes.
 - Keep changes minimal and focused on what was asked.
-- When the user wants to see something (a scene, a model, a texture, the editor view), call capture_view: the picture appears in the chat. Use it also to check visual changes you made.""")
+- When the user wants to see something (a scene, a model, a texture, the editor view), call capture_view: the picture appears in the chat. Use it also to check visual changes you made.
+- To show an image file (one you made, a screenshot, a sprite sheet), call show_image with its path. Never just give the path of a picture the user should see.""")
 	else:
-		parts.append("You are running as an agent CLI in the project folder. Godot files are plain text: .gd scripts, .tscn scenes, project.godot settings. Do not edit the .godot/ folder.")
+		parts.append("You are running as an agent CLI in the project folder. Godot files are plain text: .gd scripts, .tscn scenes, project.godot settings. Do not edit the .godot/ folder.\nYour reply is shown in the AI Dash chat inside the Godot editor. To show the user an image file, put it on a line of its own as Markdown: ![short caption](absolute/or/res://path.png). The chat displays it.")
 		if not mcp_config_path.is_empty() and _provider is CliProvider and (_provider as CliProvider).cli == "claude":
 			parts.append("""You are connected to the live Godot editor through the `godot` MCP server. Prefer its tools over editing .tscn files as text:
 - get_editor_state / get_scene_tree to see what is open; add_node, remove_node, set_node_property, instance_scene, connect_signal to change the open scene; create_scene and save_scene for scene files (scene edits need save_scene to persist); add_input_action for the Input Map.
 - run_game, then get_game_output a few seconds later to read prints and errors; stop_game when done.
 - get_class_docs for the engine API of this Godot version, get_guide for best-practice guides, run_diagnostics for project checks.
 - capture_view to show the user a picture of the editor view, a scene, a 3D model or a texture (and to look at it yourself).
+- show_image to show the user any image file on disk (one you generated or edited, a screenshot, a sprite sheet). The AI Dash chat has no other way to display a picture: never answer with only a file path.
 Changes may wait for the user's approval in the AI Dash dock; if one is declined, ask what they want instead.""")
 	parts.append("# Engineering principles (always apply)\n" + _principles())
 	var rec := ", ".join(Knowledge.recommended(scanner.project_type))

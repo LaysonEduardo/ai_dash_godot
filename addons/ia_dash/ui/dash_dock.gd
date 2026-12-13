@@ -1467,6 +1467,9 @@ func _add_image(path: String, caption: String) -> void:
 
 func _capture_caption(call: Dictionary) -> String:
 	var a: Dictionary = call.get("args", {}) if call.get("args") is Dictionary else {}
+	if str(call.get("name", "")) == "show_image":
+		var c := str(a.get("caption", "")).strip_edges()
+		return c if not c.is_empty() else str(a.get("path", "")).get_file()
 	var t := str(a.get("target", "editor"))
 	if t == "editor" or t.is_empty():
 		return "Editor view"
