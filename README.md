@@ -26,13 +26,11 @@
 
 ---
 
-<!--
-  Screenshots: add fresh captures here (the files in /screenshots predate the rename).
-  Suggested: the empty chat with recent chats, an approval card with a diff,
-  a scene capture in the chat, and the bottom-dock layout.
-
-  <p align="center"><img src="docs/screenshot-chat.png" width="49%"> <img src="docs/screenshot-approval.png" width="49%"></p>
--->
+<p align="center">
+  <img src="docs/screenshot-start.jpg" alt="AI Dash start screen" width="45%">
+  &nbsp;
+  <img src="docs/screenshot-approval.jpg" alt="An edit waiting for approval, with its diff" width="45%">
+</p>
 
 ## ✨ Why AI Dash
 
