@@ -29,23 +29,8 @@
   </g>
 
   <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif">
-    <text x="470" y="168" fill="#ffffff" font-size="76" font-weight="700" letter-spacing="-1">AI Dash</text>
-    <text x="472" y="216" fill="#b8c4d6" font-size="26">An AI teammate that lives inside the Godot editor.</text>
-    <text x="472" y="252" fill="#7d8aa0" font-size="20">Reads your project · finds problems · changes it with your approval</text>
-
-    <g font-size="15" font-weight="600" fill="#cfe6ff">
-      <rect x="470" y="288" width="98" height="34" rx="17" fill="#478cbf" fill-opacity="0.18" stroke="#478cbf" stroke-opacity="0.5"/>
-      <text x="519" y="310" text-anchor="middle">Claude</text>
-      <rect x="578" y="288" width="98" height="34" rx="17" fill="#478cbf" fill-opacity="0.18" stroke="#478cbf" stroke-opacity="0.5"/>
-      <text x="627" y="310" text-anchor="middle">OpenAI</text>
-      <rect x="686" y="288" width="98" height="34" rx="17" fill="#478cbf" fill-opacity="0.18" stroke="#478cbf" stroke-opacity="0.5"/>
-      <text x="735" y="310" text-anchor="middle">Gemini</text>
-      <rect x="794" y="288" width="118" height="34" rx="17" fill="#478cbf" fill-opacity="0.18" stroke="#478cbf" stroke-opacity="0.5"/>
-      <text x="853" y="310" text-anchor="middle">OpenRouter</text>
-      <rect x="922" y="288" width="98" height="34" rx="17" fill="#478cbf" fill-opacity="0.18" stroke="#478cbf" stroke-opacity="0.5"/>
-      <text x="971" y="310" text-anchor="middle">Ollama</text>
-      <rect x="1030" y="288" width="176" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
-      <text x="1118" y="310" text-anchor="middle" fill="#d8dee9">+ Claude Code, Codex</text>
-    </g>
+    <text x="470" y="188" fill="#ffffff" font-size="76" font-weight="700" letter-spacing="-1">AI Dash</text>
+    <text x="472" y="236" fill="#b8c4d6" font-size="26">An AI teammate that lives inside the Godot editor.</text>
+    <text x="472" y="272" fill="#7d8aa0" font-size="20">Reads your project · finds problems · changes it with your approval</text>
   </g>
 </svg>
