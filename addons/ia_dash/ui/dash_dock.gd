@@ -347,6 +347,9 @@ func _build_empty_state() -> Control:
 	if bold:
 		title_l.add_theme_font_override("normal_font", bold)
 	title_l.add_theme_font_size_override("normal_font_size", UI.s(20))
+	# The editor theme gives RichTextLabel a dark panel: the title sits on the dock itself.
+	title_l.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	title_l.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	title_l.text = "[center]What are we working on [color=#%s]today?[/color][/center]" % UI.accent().lightened(0.3).to_html(false)
 	center.add_child(title_l)
 	var gap := Control.new()
